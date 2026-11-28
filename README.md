@@ -30,7 +30,7 @@ Join server:
       ```
 
 Add maps:
-  - Download [map-repo](https://github.com/FortressOne/map-repo/archive/master.zip)
+  - Download [map-repo](https://github.com/QWTF-Live/map-repo/archive/master.zip)
   - Extract to `C:\FOSV`
 
 
@@ -63,7 +63,7 @@ Note:
 
 E.G. To run a server on port 27500, with full set of assets, in quad mode on mbasesr:
 
-- Download and extract FortressOne [map-repo](https://github.com/FortressOne/map-repo/releases/latest/download/map-repo.zip)
+- Download and extract [map-repo](https://github.com/QWTF-Live/map-repo/archive/master.zip)
 - Run the server from map-repo root directory.
     ```
     docker run --interactive --tty --init --rm \
@@ -101,7 +101,7 @@ docker push fortressone/fortressonesv:latest
 
 ## Without Docker
 
-Download the latest [ftesv](http://fte.triptohell.info) server binary for your OS from  and the [map-repo](https://github.com/FortressOne/map-repo). Copy these into your fortressonesv path.
+Download the latest [ftesv](http://fte.triptohell.info) server binary for your OS from  and the [map-repo](https://github.com/QWTF-Live/map-repo). Copy these into your fortressonesv path.
 
 
 ### Run
