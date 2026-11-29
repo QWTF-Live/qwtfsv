@@ -1,8 +1,9 @@
-# The FortressOne server node: its shards, the updater, the crash reporter and
-# the certificate watcher in one container, supervised by s6.
+# The FortressOne server node: its shards, the crash reporter and the
+# certificate watcher in one container, supervised by s6.
 #
-# What stays outside: certbot (upstream's image, so ACME fixes arrive by pull
-# rather than waiting on a rebuild here) and qwfwd (not built from this repo).
+# What stays outside: the updater (qwtflive/updater, on the same /srv volume),
+# certbot (upstream's image, so ACME fixes arrive by pull rather than waiting
+# on a rebuild here) and qwfwd (not built from this repo).
 FROM ubuntu:24.04
 WORKDIR /qwtfsv
 ARG FTE_CONFIG=qwtflive
@@ -12,25 +13,17 @@ RUN apt-get update \
  && apt-get install -y \
     curl \
     gcc \
-    inotify-tools \
     libgnutls28-dev \
     libpng-dev \
     make \
     mesa-common-dev \
     python3 \
-    python3-venv \
     subversion \
     tmux \
     util-linux \
     xz-utils \
     zlib1g-dev \
  && rm -rf /var/lib/apt/lists/*
-
-# 24.04 marks the system interpreter externally-managed, so awscli gets its own
-# venv. sync.sh calls /usr/local/bin/aws by absolute path; keep that true.
-RUN python3 -m venv /opt/awscli \
- && /opt/awscli/bin/pip install --no-cache-dir --upgrade pip awscli \
- && ln -s /opt/awscli/bin/aws /usr/local/bin/aws
 
 ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz /tmp/s6-noarch.tar.xz
 ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-x86_64.tar.xz /tmp/s6-x86_64.tar.xz
@@ -39,7 +32,6 @@ RUN tar -C / -Jxpf /tmp/s6-noarch.tar.xz \
  && rm /tmp/s6-noarch.tar.xz /tmp/s6-x86_64.tar.xz
 
 COPY . /qwtfsv/
-COPY --from=qwtflive/updater:latest /updater /updater
 # Staged into the context by build_and_push.sh: crashwatch is a sibling
 # checkout, and a COPY cannot reach outside the build context.
 COPY vendor/qwtf_crashwatch.py /opt/crashwatch/qwtf_crashwatch.py

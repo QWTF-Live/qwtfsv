@@ -85,11 +85,6 @@ else
   rm -f "$secret_cfg"
 fi
 
-# The race shard names itself to the race service; RACE_SERVER_ID is the same
-# variable the updater's race.sh pushes and pulls under.
-[[ $name == "${RACE_SHARD:-race}" && -n ${RACE_SERVER_ID:-} ]] &&
-  args+=(+localinfo race_server_id "$RACE_SERVER_ID")
-
 args+=(+exec "$cfg" +map "$map")
 
 # cwd is the basedir: FTE loads fullchain.pem/privkey.pem relative to it and
