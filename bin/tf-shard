@@ -74,6 +74,22 @@ args+=(
   +localinfo shard "$name"
 )
 
+# The hosts' shared secret, in a cfg in the homedir rather than on the command
+# line, where every process in the container could read it. Unset leaves the
+# mod's built-in default, which is what the web app expects then too.
+secret_cfg="$game/tfl_secret.cfg"
+if [[ -n ${TFL_SECRET:-} ]]; then
+  ( umask 077; printf 'localinfo tfl_secret "%s"\n' "$TFL_SECRET" > "$secret_cfg" )
+  args+=(+exec tfl_secret.cfg)
+else
+  rm -f "$secret_cfg"
+fi
+
+# The race shard names itself to the race service; RACE_SERVER_ID is the same
+# variable the updater's race.sh pushes and pulls under.
+[[ $name == "${RACE_SHARD:-race}" && -n ${RACE_SERVER_ID:-} ]] &&
+  args+=(+localinfo race_server_id "$RACE_SERVER_ID")
+
 args+=(+exec "$cfg" +map "$map")
 
 # cwd is the basedir: FTE loads fullchain.pem/privkey.pem relative to it and
