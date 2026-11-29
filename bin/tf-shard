@@ -2,7 +2,7 @@
 #
 # tf-shard <name> - run one server shard in the foreground, under s6.
 #
-# Everything that differs between the five shards lives in shards.conf; this
+# Everything that differs between the shards lives in shards.conf; this
 # turns one row of it into an fteqw-sv command line.
 #
 # The shard writes nothing to the shared basedir. -homedir gives it a private

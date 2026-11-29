@@ -6,7 +6,7 @@
 #   tf-console pub             follow pub's console, type to send
 #   tf-console pub status      send one command and exit
 #
-# Replaces `docker attach`, which cannot work here: five servers share one
+# Replaces `docker attach`, which cannot work here: several servers share one
 # container, so there is only one stdin to attach to. Each shard instead reads
 # from its own FIFO and writes to its own qconsole.log, and this joins the two
 # back together.

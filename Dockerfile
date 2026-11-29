@@ -1,4 +1,4 @@
-# The FortressOne server node: five shards, the updater, the crash reporter and
+# The FortressOne server node: its shards, the updater, the crash reporter and
 # the certificate watcher in one container, supervised by s6.
 #
 # What stays outside: certbot (upstream's image, so ACME fixes arrive by pull
@@ -72,7 +72,7 @@ RUN set -eu; \
     done
 
 # Host networking, so the ports are documentation rather than publication.
-EXPOSE 27500/udp 27501/udp 27504/udp 27505/udp 27510/udp
+EXPOSE 27500/udp 27501/udp 27505/udp 27510/udp
 
 # KEEP_ENV: the shards read TF_* straight from the container environment.
 # STAGE2_FAILS=2: if tf-init cannot lay out /srv there is no point coming
